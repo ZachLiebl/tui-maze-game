@@ -1,27 +1,26 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://ncyjksr8kp7t"]
 
-[ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" uid="uid://nvm0i756xb7e" path="res://player/player.gd" id="1"]
 
 [sub_resource type="CapsuleShape3D" id="1"]
-radius = 0.5
 height = 1.0
 
 [sub_resource type="StandardMaterial3D" id="2"]
 albedo_color = Color(0.5, 0, 0, 1)
 
 [sub_resource type="CapsuleMesh" id="3"]
-radius = 0.5
-height = 1.0
 material = SubResource("2")
+height = 1.0
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1629711834]
 script = ExtResource("1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1756539885]
 shape = SubResource("1")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=392280177]
+visible = false
 mesh = SubResource("3")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 2, 3)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=76407240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

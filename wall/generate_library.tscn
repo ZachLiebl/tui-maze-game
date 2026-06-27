@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsh24rlihjlpx"]
+
+[ext_resource type="Script" path="res://wall/generate_library.gd" id="1"]
+
+[node name="GenerateLibrary" type="Control"]
+anchors_preset = 0
+size = Vector2(400, 300)
+script = ExtResource("1")

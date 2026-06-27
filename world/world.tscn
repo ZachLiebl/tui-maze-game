@@ -1,10 +1,15 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://8ecy6f0sjnio"]
 
-[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_jdjvr"]
-[ext_resource type="Shader" path="res://shaders/grayscale.gdshader" id="2_d7fgb"]
+[ext_resource type="PackedScene" uid="uid://ncyjksr8kp7t" path="res://player/player.tscn" id="1_jdjvr"]
+[ext_resource type="Shader" uid="uid://d3aeo3gv8irwj" path="res://shaders/grayscale.gdshader" id="2_d7fgb"]
+[ext_resource type="PackedScene" uid="uid://c2pbg2lxt7fh" path="res://enemy/enemy.tscn" id="3_h08sp"]
+[ext_resource type="PackedScene" uid="uid://62v66mbxglv8" path="res://coin/coin.tscn" id="4_bv2k7"]
+[ext_resource type="Script" uid="uid://320oxv07ue7p" path="res://world/hud.gd" id="5_xwfhg"]
+[ext_resource type="Script" uid="uid://dnw82ueametgj" path="res://world/ground_checker.gd" id="6_dyluo"]
+[ext_resource type="Script" path="res://world/maze_generator.gd" id="7_mfnam"]
 
-[sub_resource type="ShaderMaterial" id="1"]
-shader = ExtResource("2_d7fgb")
+[sub_resource type="Environment" id="Environment_w8crw"]
+background_mode = 1
 
 [sub_resource type="BoxShape3D" id="2"]
 size = Vector3(20, 1, 20)
@@ -12,33 +17,42 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxMesh" id="3"]
 size = Vector3(20, 1, 20)
 
-[node name="World" type="Node3D"]
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2_d7fgb")
 
-[node name="Player" parent="." instance=ExtResource("1_jdjvr")]
+[node name="World" type="Node3D" unique_id=902101810]
 
-[node name="Ground" type="StaticBody3D" parent="."]
-position = Vector3(0, -0.5, 0)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1434492949]
+environment = SubResource("Environment_w8crw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="Player" parent="." unique_id=1385354223 instance=ExtResource("1_jdjvr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -72)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=330415891]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1874145004]
 shape = SubResource("2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=865513802]
 mesh = SubResource("3")
+script = ExtResource("6_dyluo")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.8, 0.4, 0)
+[node name="MazeGenerator" type="Node3D" parent="." unique_id=1789148497]
+script = ExtResource("7_mfnam")
+enemy_count = 5
+coin_count = 15
+enemy_scene = ExtResource("3_h08sp")
+coin_scene = ExtResource("4_bv2k7")
 
-[node name="GrayscaleFX" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 1
+script = ExtResource("5_xwfhg")
 
-[node name="ColorRect" type="ColorRect" parent="GrayscaleFX"]
+[node name="GrayscaleFX" type="CanvasLayer" parent="." unique_id=1506153532]
+
+[node name="ColorRect" type="ColorRect" parent="GrayscaleFX" unique_id=1295466655]
+material = SubResource("1")
 anchors_preset = 15
-anchor_left = 0.0
-anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
-material = SubResource("1")
-color = Color(1, 1, 1, 1)

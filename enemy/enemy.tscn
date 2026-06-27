@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2pbg2lxt7fh"]
+
+[ext_resource type="Script" uid="uid://c0ow603fwvaxl" path="res://enemy/enemy.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="1"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_2mvqj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mvqj"]
+shading_mode = 0
+albedo_color = Color(0.71, 0.71, 0.71, 1)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1163839713]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=49320825]
+shape = SubResource("1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=401338921]
+mesh = SubResource("PrismMesh_2mvqj")
+surface_material_override/0 = SubResource("StandardMaterial3D_2mvqj")

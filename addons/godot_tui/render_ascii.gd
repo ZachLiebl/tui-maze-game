@@ -13,30 +13,24 @@ func _ready() -> void:
 func _resize_grid() -> void:
 	var tw := 100
 	var th := 40
+
 	if OS.has_environment("GODOT_TUI_COLS"):
 		tw = OS.get_environment("GODOT_TUI_COLS").to_int()
 	if OS.has_environment("GODOT_TUI_ROWS"):
 		th = maxi(OS.get_environment("GODOT_TUI_ROWS").to_int() - 1, 10)
 
-	var viewport_size: Vector2i = get_viewport().size
-	if viewport_size.x <= 0 or viewport_size.y <= 0:
+	if OS.has_environment("GODOT_TUI_COLS") and OS.has_environment("GODOT_TUI_ROWS"):
 		COLS = tw
 		ROWS = th
 		return
 
-	var viewport_ar := float(viewport_size.x) / float(viewport_size.y)
-	var target_ratio := viewport_ar * CHAR_ASPECT  # cols per row
+	if not OS.has_environment("GODOT_TUI_COLS") and OS.has_environment("COLUMNS"):
+		tw = OS.get_environment("COLUMNS").to_int()
+	if not OS.has_environment("GODOT_TUI_ROWS") and OS.has_environment("LINES"):
+		th = maxi(OS.get_environment("LINES").to_int() - 1, 10)
 
-	var cols := roundi(th * target_ratio)
-	if cols <= tw:
-		COLS = cols
-		ROWS = th
-	else:
-		COLS = tw
-		ROWS = roundi(tw / target_ratio)
-
-	COLS = maxi(COLS, 10)
-	ROWS = maxi(ROWS, 5)
+	COLS = tw
+	ROWS = th
 
 func _enter_tree() -> void:
 	if not OS.has_environment("GODOT_TUI"):
