@@ -119,7 +119,11 @@ func get_passage_cells() -> Array[Vector2i]:
 func _spawn_objects() -> void:
 	var passages: Array[Vector2i] = get_passage_cells()
 	var player_cell := world_to_cell(Vector3(-72, 0, -72))
-	passages = passages.filter(func(c): return c.distance_to(player_cell) > 4)
+	var far: Array[Vector2i] = []
+	for c in passages:
+		if c.distance_to(player_cell) > 4:
+			far.append(c)
+	passages = far
 	passages.shuffle()
 
 	var idx := 0

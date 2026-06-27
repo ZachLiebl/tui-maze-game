@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://8ecy6f0sjnio"]
 
 [ext_resource type="PackedScene" uid="uid://ncyjksr8kp7t" path="res://player/player.tscn" id="1_jdjvr"]
-[ext_resource type="Shader" uid="uid://d3aeo3gv8irwj" path="res://shaders/grayscale.gdshader" id="2_d7fgb"]
 [ext_resource type="PackedScene" uid="uid://c2pbg2lxt7fh" path="res://enemy/enemy.tscn" id="3_h08sp"]
 [ext_resource type="PackedScene" uid="uid://62v66mbxglv8" path="res://coin/coin.tscn" id="4_bv2k7"]
 [ext_resource type="Script" uid="uid://320oxv07ue7p" path="res://world/hud.gd" id="5_xwfhg"]
@@ -16,9 +15,6 @@ size = Vector3(20, 1, 20)
 
 [sub_resource type="BoxMesh" id="3"]
 size = Vector3(20, 1, 20)
-
-[sub_resource type="ShaderMaterial" id="1"]
-shader = ExtResource("2_d7fgb")
 
 [node name="World" type="Node3D" unique_id=902101810]
 
@@ -46,13 +42,6 @@ enemy_scene = ExtResource("3_h08sp")
 coin_scene = ExtResource("4_bv2k7")
 
 [node name="HUD" type="CanvasLayer" parent="."]
-layer = 1
 script = ExtResource("5_xwfhg")
 
-[node name="GrayscaleFX" type="CanvasLayer" parent="." unique_id=1506153532]
 
-[node name="ColorRect" type="ColorRect" parent="GrayscaleFX" unique_id=1295466655]
-material = SubResource("1")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
